@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Issue** | Crossings where both the upper way is tagged as a bridge and the lower way is tagged as a tunnel |
-| **What we ask** | Check each crossing against imagery. Keep the structure that is real and remove the conflicting tag from the other way, or confirm the crossing is correct |
+| **What we ask** | Check each crossing against imagery. Keep the structure that is real and remove the conflicting tag from the other way. If the lower way is only covered, not a tunnel, remove the tunnel tag and consider `covered=yes`. Or confirm the crossing is correct |
 | **Data source** | OpenStreetMap (OSM) data analyzed by TomTom. Each task points to an OSM location |
 | **Changeset hashtag** | `#tomtom` |
 | **Challenges** | See the [release log](#release-log) |
@@ -37,7 +37,7 @@ Each fix makes OSM more consistent and more usable for everyone who builds on it
 
 ## What each fix looks like
 
-Keep the structure that is real. Remove the other tag together with its layer value.
+Keep the structure that is real and remove the other tag together with its layer value. If the lower way is only covered and not enclosed like a tunnel, remove the tunnel tag and consider `covered=yes` instead.
 
 **Tunnel is correct.** The lower way is long and runs through earth. Remove the bridge tag and its layer value (usually `layer=1`) from the upper way.
 
@@ -46,6 +46,10 @@ Keep the structure that is real. Remove the other tag together with its layer va
 **Bridge is correct.** The lower way is short and the upper way rests on pillars, beams or abutments. Remove the tunnel tag and its layer value (usually `layer=-1`) from the lower way.
 
 ![Bridge is correct: remove the tunnel tag](images/fix-remove-tunnel-tag.svg)
+
+**Covered, not a tunnel.** The lower way only passes beneath the upper way and is open on at least one side, so it isn't enclosed like a tunnel. Remove the tunnel tag and consider [`covered=yes`](https://wiki.openstreetmap.org/wiki/Tag:covered%3Dyes) instead (see also [Key:covered](https://wiki.openstreetmap.org/wiki/Key:covered)).
+
+![Covered, not a tunnel: remove the tunnel tag](images/fix-covered-not-tunnel.svg)
 
 Also make sure the remaining bridge or tunnel covers only the part of the road that is actually on the structure. Split the way where the structure starts and ends if needed.
 
@@ -67,5 +71,5 @@ Use a short, descriptive comment that says which tag you removed, for example `R
 
 - [TomTom OSM Map Data Improvements (OSM Wiki)](https://wiki.openstreetmap.org/wiki/Organised_Editing/Activities/TomTom#Map_Data_Improvements)
 - [TomTom organised editing activities and other challenges (GitHub)](https://github.com/tomtom-international/open-data/issues)
-- OSM Wiki: [Key:tunnel](https://wiki.openstreetmap.org/wiki/Key:tunnel), [Key:bridge](https://wiki.openstreetmap.org/wiki/Key:bridge), [Key:layer](https://wiki.openstreetmap.org/wiki/Key:layer)
+- OSM Wiki: [Key:tunnel](https://wiki.openstreetmap.org/wiki/Key:tunnel), [Key:bridge](https://wiki.openstreetmap.org/wiki/Key:bridge), [Key:layer](https://wiki.openstreetmap.org/wiki/Key:layer), [Key:covered](https://wiki.openstreetmap.org/wiki/Key:covered)
 - Questions or feedback: a comment on the MapRoulette challenge, local community forums, or [OSM@tomtom.com](mailto:OSM@tomtom.com)
