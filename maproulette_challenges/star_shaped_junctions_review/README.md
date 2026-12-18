@@ -1,6 +1,6 @@
 # Star-Shaped Junctions Review
 
-> **Owner:** canunen-tomtom | **Status:** Published | **Last updated:** 2026-12-01
+> **Owner:** canunen-tomtom | **Status:** Published | **Last updated:** 2026-12-16
 
 ## Challenge at a glance
 
@@ -22,8 +22,8 @@ Each fix makes OSM more accurate and more usable for everyone who builds on it.
 ## How the tasks were created
 
 - **Source:** TomTom map data derived from OSM. We flag nodes where the one-way carriageways of a dual carriageway (`dual_carriageway=yes`) meet at a single point.
-- **What we leave out:** mini roundabouts, turning circles, carriageway crossovers (for example at road works) and triangle medians, which look like stars in the data but are mapped correctly.
-- **How we check:** while creating the challenge, we review the results and fix obvious errors in our detection. Where the data alone can't tell, we leave the task for mappers who know the area. Some tasks may already be fixed or correct as mapped. Use **Already fixed** or **Not an issue** for those.
+- **What we leave out:** mini roundabouts, turning circles, carriageway crossovers (for example at road works), triangle medians, pencil tips and single-point urban interchanges. They can look like stars in the data but are valid ways to map a junction. See [Valid cases: keep them as mapped](#valid-cases-keep-them-as-mapped).
+- **How we check:** while creating the challenge, we review the results and fix obvious errors in our detection. Where the data alone can't tell, we leave the task for mappers who know the area. Some tasks may already be fixed or correct as mapped. Use **Already fixed** or **Not an issue** for those, and leave valid junctions as they are.
 - **Your edits:** a task only points to a location. Please base your edit on imagery, street-level photos or your local knowledge.
 
 <details>
@@ -33,6 +33,7 @@ Each fix makes OSM more accurate and more usable for everyone who builds on it.
 - They pair into "sides": two ways of the same `highway` type, one in and one out, at most 40° apart.
 - Two sides face each other at 180° ± 30°, measured about 50 m from the node.
 - Other ways at the node, such as cross streets and paths, are allowed.
+- Pencil tips and single-point urban interchanges are excluded from the tasks.
 - Star types: **2-sided** (one dual carriageway through one node), **3-sided** (a dual-carriageway side road joins a dual carriageway), **4-sided** (two dual carriageways cross).
 
 </details>
@@ -74,9 +75,23 @@ Simplified schematics for right-hand traffic. For left-hand traffic, mirror them
 
 </details>
 
+## Valid cases: keep them as mapped
+
+Some junctions look like a star at first glance but are valid. We exclude them from the tasks. If you come across one anyway, **keep it as it is and don't change its layout.** Select **Not an issue**.
+
+**Pencil tip.** Where a divided road meets a cross street, the two carriageways can come together in a tapered point, and the road is undivided on the other side. Mappers use this as a recognized way to map such a junction. It's valid when the tip ends at the cross street. A tip that extends past the junction isn't suggested, because it maps carriageways that don't exist. It isn't a strict rule, but if you come across an extended tip, please change it to the recognized form, with the tip ending at the cross street. [Community discussion](https://community.openstreetmap.org/t/pencil-tip-intersections/1512).
+
+![Pencil tip: valid when it ends at the cross street, not suggested when extended past it](images/valid-pencil-tip.png)
+
+**Single-point urban interchange (SPUI).** The ramps of a freeway meet the cross street at one signalized intersection, instead of at two separate ones as on a diamond interchange. There's no ideal way to model a SPUI, and a popular method puts an X inside the divided intersection. See [Single-point urban interchange (Wikipedia)](https://en.wikipedia.org/wiki/Single-point_urban_interchange) and [Complex junctions (OSM Wiki, United States tags)](https://wiki.openstreetmap.org/wiki/United_States/Tags#Complex_junctions).
+
+![Single-point urban interchange: looks like a star, valid as mapped](images/valid-spui.png)
+
+If you're unsure whether a junction is one of these, leave the task or skip it.
+
 ## Examples
 
-TBA 
+TBA
 
 ## Changeset comment
 
@@ -92,5 +107,6 @@ Use a short, descriptive comment, for example `Modified star-shaped junction`. R
 
 - [TomTom OSM Map Data Improvements (OSM Wiki)](https://wiki.openstreetmap.org/wiki/Organised_Editing/Activities/TomTom#Map_Data_Improvements)
 - [TomTom organised editing activities and other challenges (GitHub)](https://github.com/tomtom-international/open-data/issues)
+- [Community review of this challenge (OSM Community Forum)](https://community.openstreetmap.org/t/tomtom-maproulette-challenges-december-2026-community-review/151454)
 - OSM Wiki: [Dual carriageway](https://wiki.openstreetmap.org/wiki/Dual_carriageway), [Junctions: dual carriageway intersections](https://wiki.openstreetmap.org/wiki/Junctions#Dual_carriageway_intersections)
 - Questions or feedback: a comment on the MapRoulette challenge, local community forums, or [OSM@tomtom.com](mailto:OSM@tomtom.com)
